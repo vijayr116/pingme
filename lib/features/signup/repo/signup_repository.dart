@@ -14,12 +14,13 @@ class SignupRepository {
         password: password,
       );
       final user = userCredential.user;
+      if (user == null) throw "User creation failed";
       //saving user to firstore
-      await _firestore.collection('users').doc(user!.uid).set({
+      await _firestore.collection('users').doc(user.uid).set({
         'uid': user.uid,
         "email": user.email,
         'createdAt': FieldValue.serverTimestamp(),
-      });
+      }, SetOptions(merge: true));
     } on FirebaseAuthException catch (e) {
       throw _mapError(e);
     } catch (e) {

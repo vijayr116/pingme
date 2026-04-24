@@ -17,7 +17,7 @@ class LoginScreen extends StatelessWidget {
         body: BlocConsumer<LoginBloc, LoginState>(
           listener: (context, state) {
             if (state.status == LoginStatus.success) {
-              context.go('/home');
+              // context.go('/home');
             }
             if (state.status == LoginStatus.failure) {
               ScaffoldMessenger.of(context).showSnackBar(
@@ -68,7 +68,7 @@ class LoginScreen extends StatelessWidget {
 
                   TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/signup');
+                      context.push('/signup');
                     },
                     child: Text("Create account"),
                   ),

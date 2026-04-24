@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:ping_me/features/signup/bloc/signup_bloc.dart';
 import 'package:ping_me/features/signup/bloc/signup_event.dart';
 import 'package:ping_me/features/signup/bloc/signup_state.dart';
@@ -86,7 +87,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
                   TextButton(
                     onPressed: () {
-                      Navigator.pushReplacementNamed(context, '/login');
+                      context.push('/login'); // ✅ correct
                     },
                     child: const Text("Already have account? Login"),
                   ),
