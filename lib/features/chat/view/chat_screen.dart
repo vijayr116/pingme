@@ -28,13 +28,18 @@ class _ChatScreenState extends State<ChatScreen> {
     final currentUser = FirebaseAuth.instance.currentUser;
 
     return Scaffold(
-      appBar: AppBar(title: Text("PingMe 💬")),
-      floatingActionButton: ElevatedButton(
-        onPressed: () {
-          context.read<ChatBloc>().add(DeleteAllMessagesEvent());
-        },
-        child: Icon(Icons.delete),
+      appBar: AppBar(
+        title: Text("PingMe 💬"),
+        actions: [
+          ElevatedButton(
+            onPressed: () {
+              context.read<ChatBloc>().add(DeleteAllMessagesEvent());
+            },
+            child: Icon(Icons.delete),
+          ),
+        ],
       ),
+
       body: Column(
         children: [
           /// 🔥 Messages List
